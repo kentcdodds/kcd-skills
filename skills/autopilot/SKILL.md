@@ -85,9 +85,11 @@ with whatever tools reach the host.
 
 **P2 Review and verification**
 
-6. Ship loop: `@kody/kody-factory` ship-pr tick when the human has factory
-   access (the factory is private for now), or `kcd-skills autopilot ship-pr`
-   - config otherwise, behind a thin `ship-pr` skill.
+6. Ship loop: `@kody-ops/kody-factory` ship-pr tick when the human has factory
+   access (the factory is private for now). Use the `kody-ops` MCP connection or
+   CLI `--org kody-ops`; for a fork, use its package and owning workspace
+   instead. Without factory access, use `kcd-skills autopilot ship-pr` with a
+   config, behind a thin `ship-pr` skill.
 7. Reviewers + previews: AI reviewers per tier scrutinize test-expectation
    changes made with the code they test; previews for production-like changes;
    agent merge; running-version check after deploy. Reviewers check each PR
@@ -163,7 +165,10 @@ repo.
 Fill defaults from the audit; ask `____ (human)` fields and any blank/unknown.
 
 ```text
-Use Kody (https://kody.codes)?   yes (default) | no  (yes: use @kody/kody-factory if you have access -- it is private for now -- add this repo as a project, import a template, use the factory board as home for work and plans)
+Use Kody (https://kody.codes)?   yes (default) | no
+                                (yes: use @kody-ops/kody-factory if you have access; select the kody-ops MCP connection or CLI --org kody-ops.
+                                For your own fork, select its package and owning workspace instead.
+                                Add this repo as a project, import a template, and use the factory board as home for work and plans.)
 P1 Things agents must not do:    ____ (human) 3-5; lens: irreversible, expensive, or user-facing
 P2 Agent may merge:              low risk (default) | low+medium | none
 P2 Risk tiers:                   low = CI green; medium = +AI reviewer +rung 4 proof; high = +human
