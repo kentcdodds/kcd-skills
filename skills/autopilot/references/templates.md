@@ -259,20 +259,23 @@ and the friction form.
 [secrets](https://kody.codes/docs/secrets.md) agents use by name,
 [jobs](https://kody.codes/docs/triggers.md) for cron agents):
 
-`@kody/kody-factory` is private for now. Only people with access can open or
+`@kody-ops/kody-factory` is private for now. Only people with access can open or
 fork it. Until it is public, treat this as Kent's working setup, not a template
 everyone can fork.
 
 If the human has factory access: use
-[`@kody/kody-factory`](https://kody.codes/@kody/kody-factory) as the home for
-this repo's agent work (signals, plans, the board, ship-pr, friction, cleanup).
-After the setup PR is approved, do this (the human approves credentials, webhook
-destinations, and any job that starts an agent):
+[`@kody-ops/kody-factory`](https://kody.codes/@kody-ops/kody-factory) as the
+home for this repo's agent work (signals, plans, the board, ship-pr, friction,
+cleanup). After the setup PR is approved, do this (the human approves
+credentials, webhook destinations, and any job that starts an agent):
 
-1. Use `@kody/kody-factory` (or fork it into the human's org once it is public).
-   It has no `kody:@kentcdodds/*` imports. Map `runner` (the coding agent) and,
-   if used, `model` and `github` through Kody Connect. Never paste secret values
-   into chat.
+1. For `@kody-ops/kody-factory`, select the `kody-ops` MCP connection or pass
+   `--org kody-ops` to the CLI for Factory operations, including template
+   imports and Ship-PR ticks. If the human forks the package into their own org
+   once it is public, use the fork's package and that org's MCP connection or
+   CLI `--org <fork-org>` instead. The factory has no `kody:@kentcdodds/*`
+   imports. Map `runner` (the coding agent) and, if used, `model` and `github`
+   through Kody Connect. Never paste secret values into chat.
 2. Add this repository as a project (`upsert-project` or the app's project
    form): a project id, the `owner/name` repo, and the agent runner.
 3. Import a template with the factory's config import. Start from "Basic OSS
@@ -318,11 +321,12 @@ Medium still needs its AI reviewer (+ rung 4 proof). High risk, red or pending
 CI, and anything in **Always human** park for the human.
 
 **Kody yes (requires factory access):** these automations are factory jobs and
-batch rules on `@kody/kody-factory`, imported with the template, then enabled
-per project. They start disabled with no repos until the human lists repos and
-turns on the ones they want. Cards they create live on the same board as
-everything else, with the same stall timers and ship-pr path. The factory is
-private for now; only people with access can use this path.
+batch rules on `@kody-ops/kody-factory` (or the human's fork), imported with the
+template using the workspace selected above, then enabled per project. They
+start disabled with no repos until the human lists repos and turns on the ones
+they want. Cards they create live on the same board as everything else, with the
+same stall timers and ship-pr path. The factory is private for now; only people
+with access can use this path.
 
 **Kody no:** one scheduled CI workflow per automation (`schedule:` cron, or a
 scheduled pipeline) that launches your coding agent with the same prompt and
