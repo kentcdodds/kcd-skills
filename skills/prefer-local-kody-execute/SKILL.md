@@ -1,8 +1,8 @@
 ---
 name: prefer-local-kody-execute
 description: >
-  Prefer @kodycodes/cli execute --local over hosted MCP execute for one-off
-  modules and smoke tests when Node ≥22 and the CLI are available. Agents
+  Prefer @kodycodes/cli@latest execute over hosted MCP execute for one-off
+  modules and smoke tests when Node ≥22.19 and the CLI are available. Agents
   already on Kody MCP: cliCredentialBootstrap then CLI auth bootstrap (no second
   OAuth, no tokenCreate). Interactive humans: kody login. Scoped KODY_API_TOKEN
   remains for CI/headless. Use when running Kody execute from Cursor (including
@@ -12,8 +12,9 @@ description: >
 
 # Prefer local CLI execute
 
-When Node is 22 or newer and `@kodycodes/cli` is available, run one-off modules
-with local execute. Do not use hosted MCP `execute`. This skill and
+When Node is 22.19 or newer, run one-off modules with
+`npx @kodycodes/cli@latest execute`. The CLI runs locally by default. Do not use
+hosted MCP `execute`. This skill and
 [Local CLI execute](https://kody.codes/docs/local-execute)
 (`guide:local_execute`) are the source of truth. Open API fallback:
 [Open API](https://kody.codes/docs/open-api) (`guide:open_api`).
@@ -40,10 +41,10 @@ chat.
 
 ```bash
 npx @kodycodes/cli auth bootstrap --code 'kody_bc_…' --lifetime short
-npx @kodycodes/cli execute --local --code 'import { kody } from "kody:runtime"; export default async function main() { return await kody.metaGetCurrentUser({}) }'
+npx @kodycodes/cli@latest execute --code 'import { kody } from "kody:runtime"; export default async function main() { return await kody.metaGetCurrentUser({}) }'
 ```
 
-Saved packages keep `--local` and a static `kody:@…` import.
+Use a static `kody:@…` import to load a saved package locally.
 
 ## Failure
 
@@ -53,10 +54,10 @@ see
 [ADR 0056](https://github.com/kody-hq/kody/blob/main/docs/contributing/decisions/0056-cli-credential-bootstrap.md)).
 Follow the message. Judgment calls the CLI cannot make:
 
-- Node is below 22, the CLI is missing, or the host cannot run workerd. Use Open
-  API / MCP `api`, or fix the environment. Hosted MCP `execute` stays banned.
+- Node is below 22.19, the CLI is missing, or the host cannot run workerd. Use
+  Open API / MCP `api`, or fix the environment. Hosted MCP `execute` stays
+  banned.
 - While an MCP session exists, remint with `cliCredentialBootstrap` instead of
   switching to `kody login` or `tokenCreate`.
-- Saved packages keep `--local` and a static `kody:@…` import.
 - Credential priority is `--token` / `KODY_API_TOKEN`, then the stored bootstrap
   token, then `kody login`.

@@ -26,8 +26,8 @@ npx @kodycodes/cli auth bootstrap --code 'kody_bc_…' --lifetime short
 npx @kodycodes/cli whoami
 ```
 
-Never paste a `kody_at_…` into chat. Prefer `npx @kodycodes/cli execute --local`
-when Node ≥22
+Never paste a `kody_at_…` into chat. Prefer `npx @kodycodes/cli@latest execute`,
+which runs locally by default, when Node ≥22.19 is available
 ([prefer-local-kody-execute](../prefer-local-kody-execute/SKILL.md),
 [Local CLI execute](https://kody.codes/docs/local-execute)). If a step is
 unclear, `search({ entity: "guide:local_execute" })` for current setup.

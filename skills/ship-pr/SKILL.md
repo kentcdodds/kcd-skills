@@ -8,7 +8,7 @@ description: >
 ---
 
 ```bash
-npx @kodycodes/cli execute --local \
+npx @kodycodes/cli@latest execute \
   --code 'import run from "kody:@kentcdodds/ship-pr/tick"; export default (p) => run(p)' \
   --params '{
     "prUrl": "https://github.com/OWNER/REPO/pull/N",
