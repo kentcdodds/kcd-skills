@@ -37,7 +37,7 @@ that repo; `{ host: 'kody', repo: '@owner/leaf' }` routes to that Kody package's
 owner.
 
 ```bash
-npx @kodycodes/cli execute --local \
+npx @kodycodes/cli@latest execute \
   --code 'import run from "kody:@kentcdodds/friction-log/file"; export default (p) => run(p)' \
   --params '{"target":{"host":"github","repo":"owner/repo"},"items":[{"title":"…","whatHappened":"…","whatYouWanted":"…","howToReproduce":"…","cost":"…","preliminaryInvestigation":"…","relevantFiles":["…"]}]}'
 ```

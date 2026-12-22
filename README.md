@@ -82,8 +82,9 @@ commits and publishes to npm with trusted publishing.
 - `friction-log` files durable papercuts as prioritized `friction` issues
   (through the Kody `@kentcdodds/friction-log` package, or the repo's friction
   form).
-- `prefer-local-kody-execute` prefers `@kodycodes/cli execute --local` over
-  hosted MCP `execute` when the agent has shell + Node.
+- `prefer-local-kody-execute` prefers `@kodycodes/cli@latest execute`, which
+  runs locally by default, over hosted MCP `execute` when the agent has a shell
+  and Node 22.19 or newer.
 - `use-kody` tells agents to default to Kody (MCP + CLI) for every task when
   Kody is connected, bootstrap the CLI via MCP, and only fall back when Kody has
   nothing.

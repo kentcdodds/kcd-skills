@@ -28,3 +28,15 @@ test('skills contain no em dashes (use a period, comma, colon, or parentheses)',
 	}
 	assert.deepEqual(hits, [], `Replace each em dash:\n${hits.join('\n')}`)
 })
+
+test('Kody CLI examples omit the removed execute --local flag', () => {
+	const readme = path.join(skillsDir, '..', 'README.md')
+	const hits = [readme, ...markdownFiles(skillsDir)]
+		.filter((file) =>
+			/@kodycodes\/cli(?:@[^\s`]+)?\s+execute\s+--local\b/.test(
+				readFileSync(file, 'utf8'),
+			),
+		)
+		.map((file) => path.relative(path.dirname(skillsDir), file))
+	assert.deepEqual(hits, [], 'Kody CLI execute runs locally by default')
+})
